@@ -13,19 +13,20 @@ def readWebsites():
     '''schweitzerLink = "https://www.schweitzer.com/mountain-info/mountain-report"
     schweitzerWebsite = urlopen(schweitzerLink).read().decode('utf-8')
     schweitzerText = BeautifulSoup(schweitzerWebsite, 'html.parser')
-    schweitzerSnow = schweitzerText.find('strong', class_='strong').text'''
-
+    schweitzerSnow = schweitzerText.find('h2', class_='LabelUnitToggle_label__PRGey').text
+    if schweitzerSnow == "--":
+        schweitzerSnow = '0"'
+    '''
+    
     silverMountainLink = "https://www.silvermt.com/conditions"
-    headers = {"User-Agent": "SnowReportChecker/1.0"}
-    response = requests.get(silverMountainLink, headers=headers, timeout=15)
-    response.raise_for_status()
-    silverMountainText = BeautifulSoup(response.text, 'html.parser')
-    silverMountainSnowElement = silverMountainText.find('h3', class_='24h_Summit')
-    silverMountainSnow = silverMountainSnowElement.text.strip()
-    if not silverMountainSnow.strip('"').strip():
-        silverMountainSnow = '0"'
-
-    return lookoutSnow, silverMountainSnow
+    silverMountainWebsite = urlopen(silverMountainLink).read().decode('utf-8')
+    silverMountainText = BeautifulSoup(silverMountainWebsite, 'html.parser')
+    for tile in silverMountainText.select("div.stat-tile"):
+        if "Last 24 Hours" in tile.get_text(" ", strip=True):
+            silverMountainSnow = tile.select_one(".stat-tile__value").get_text(strip=True)
+            break
+    
+    return lookoutSnow, silverMountainSnow #, schweitzerSnow
     
 def getUserInput():
     userPrefer = input("What is your prefered local ski hill? ").lower().strip()
@@ -61,4 +62,4 @@ def openSkiWindow():
     shouldWorkButton = tk.Button(skiWindow, text= "Should I go to work today?")
     shouldWorkButton.pack(pady=20)
 
-openSkiWindow()
+print(readWebsites())

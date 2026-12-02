@@ -1,8 +1,8 @@
 '''These are the funcations for my final project code'''
-#import requests
+import requests
 import tkinter as tk
 from urllib.request import urlopen #allows for website scraping
-#from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup
 
 def readWebsites():
     lookoutLink = "https://skilookout.com/snow-report/"
@@ -53,13 +53,5 @@ def compareSkiLocations(lookoutSnow, silverMountainSnow): #, schweitzerSnow):
     else:
         return "All ski locations have the same amount of snow." 
 
-def openSkiWindow(): 
-    skiWindow = tk.Tk()
-    skiWindow.title("Magic Sk8 Ball")
-    skiWindow.geometry("1000x800")
-    skiWindow.configure(bg="lightblue")
-    shouldWorkButton = tk.Button(skiWindow, text= "Should I go to work today?", command=compareSkiLocations)
-    shouldWorkButton.pack(pady=20)
-    skiWindow.mainloop()
 
 #def askSk8Ball():

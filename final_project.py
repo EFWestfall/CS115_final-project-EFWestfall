@@ -20,4 +20,3 @@ canvas.create_text(200, 200, text="yes", font=("Arial", 13), fill="black")
 shouldWorkButton = tk.Button(skiWindow, text= "Should I go to work today?") #command=final_project_functions.askSk8Ball)   
 shouldWorkButton.place(x=420, y=500)
 skiWindow.mainloop()
-if userPrefer == lookoutPass

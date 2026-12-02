@@ -1,7 +1,8 @@
 '''
 Elyse Westfall 
-December 13, 2026
-This is the code for my final project.
+December 7, 2026
+This program creates a window using tkinter which has an interactive button that will change the text of the 8 ball based on the snowfall amounts.
+The potential answers of the 8 ball are "unfortunately", "maybe", and "fake illness"(meaning don't go to work).
 '''
 
 import final_project_functions
@@ -20,17 +21,19 @@ ballTextLabel = tk.Label(
     font=("Arial", 13),
     fg="blue",
     bg="light blue",
-    justify="center"
+    justify="center" #allows me to center the text over the image no matter the length of the text
 )
 ballTextLabel.place(x=250, y=100)
 
 def showSk8BallAnswer():
+    '''This function changes the 8 ball answer when the button is pressed.
+    It also calls the functions that read the websites and compare the snowfall amounts, so the best ski location can be returned.'''
     lookoutSnow, silverMountainSnow, testSkiHill = final_project_functions.readWebsites()
     answer = final_project_functions.sk8BallAnswer(
         lookoutSnow, silverMountainSnow, testSkiHill
     )
 
-    if answer in ("maybe", "fake illness"):
+    if answer in ("maybe", "fake illness"): #if the answer is maybe or fake illness, the 8 ball will tell the user which location has the most snowfall
         location = final_project_functions.bestSkiLocation(
             lookoutSnow, silverMountainSnow, testSkiHill
         )
@@ -38,20 +41,20 @@ def showSk8BallAnswer():
 
     ballTextLabel.config(text=answer)
 
-windowTextLabel = tk.Label( #info for the window text
+windowTextLabel = tk.Label( #makes a label for the window title
     skiWindow,
-    text="The Magic Sk8 Ball speaks no lies",
+    text="Ask the Magic Sk8 Ball it bears nothing but truth",
     font=("Old English Text MT", 20),  
     fg="black",
     bg="light blue"
 )
-windowTextLabel.place(x=275, y=30)
-shouldWorkButton = tk.Button(
+windowTextLabel.place(x=200, y=30) #positions the window title 
+shouldWorkButton = tk.Button( #makes the button, and its command
     skiWindow,
     text="Should I go to work today?",
     font=("Old English Text MT", 13),
     fg="black",
-    command=showSk8BallAnswer
+    command=showSk8BallAnswer #calls on the function that will change the 8 ball answer when the button is pressed
 )
-shouldWorkButton.place(x=390, y=600)
+shouldWorkButton.place(x=390, y=600) #places the button in the window
 skiWindow.mainloop()

@@ -10,13 +10,48 @@ import tkinter as tk
 skiWindow = tk.Tk()
 skiWindow.title("Magic Sk8 Ball")
 skiWindow.geometry("1000x800")
-skiWindow.configure(bg="lightblue")
-canvas = tk.Canvas(skiWindow, width=400, height=400, bg="light blue")
-canvas.place(x=300, y=50)
-canvas.create_oval(50, 50, 350, 350, fill="dark blue", outline="dark blue", width= 80)
-canvas.create_oval(175, 175, 225, 225, fill="black", outline="black", width= 70)
-canvas.create_rectangle(185, 185, 215, 215, fill="light blue", outline="light blue", width=40)
-canvas.create_text(200, 200, text="yes", font=("Arial", 13), fill="black")
-shouldWorkButton = tk.Button(skiWindow, text= "Should I go to work today?") #command=final_project_functions.askSk8Ball)   
-shouldWorkButton.place(x=420, y=500)
+skiWindow.configure(bg="light blue")
+eightBall = tk.PhotoImage(file="Magic_eight_ball.png").subsample(2, 2) #image for 8 ball
+ballTextLabel = tk.Label(
+    skiWindow,
+    image=eightBall,
+    text="ask me",
+    compound="center",
+    font=("Arial", 13),
+    fg="blue",
+    bg="light blue",
+    justify="center"
+)
+ballTextLabel.place(x=250, y=100)
+
+def showSk8BallAnswer():
+    lookoutSnow, silverMountainSnow, testSkiHill = final_project_functions.readWebsites()
+    answer = final_project_functions.sk8BallAnswer(
+        lookoutSnow, silverMountainSnow, testSkiHill
+    )
+
+    if answer in ("maybe", "fake illness"):
+        location = final_project_functions.bestSkiLocation(
+            lookoutSnow, silverMountainSnow, testSkiHill
+        )
+        answer = f"{answer}\nbest ski hill: {location}"
+
+    ballTextLabel.config(text=answer)
+
+windowTextLabel = tk.Label( #info for the window text
+    skiWindow,
+    text="The Magic Sk8 Ball speaks no lies",
+    font=("Old English Text MT", 20),  
+    fg="black",
+    bg="light blue"
+)
+windowTextLabel.place(x=275, y=30)
+shouldWorkButton = tk.Button(
+    skiWindow,
+    text="Should I go to work today?",
+    font=("Old English Text MT", 13),
+    fg="black",
+    command=showSk8BallAnswer
+)
+shouldWorkButton.place(x=390, y=600)
 skiWindow.mainloop()
